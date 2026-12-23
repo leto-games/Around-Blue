@@ -1,8 +1,10 @@
 #include "LevelsScene.hpp"
 
-#include <DrawFunctions/DrawText.hpp>
+#include <LetoFunctions/Draw.hpp>
+#include <LetoFunctions/Font.hpp>
 #include <LetoAPI_V1/LetoAPI_V1.h>
 #include <DrawFunctions/DrawRectangle.hpp>
+#include <DrawFunctions/DrawLine.hpp>
 
 #include <array>
 
@@ -67,7 +69,7 @@ bool LevelsScene::ProcessInput(const AppEvent& event){
 
 void LevelsScene::Draw(IScreen& screen)
 {
-    static const LetoFont_V1* font = leto_api_v1->Font->GetFont(7, 7, 0);
+    static const LetoFont_V1* font = leto::font::FindFont(7, LFT_V1_BASE_NORMAL);
 
     int displaySizeX = screen.Width();  // 160
     int displaySizeY = screen.Height(); // 128
@@ -76,7 +78,7 @@ void LevelsScene::Draw(IScreen& screen)
     for (int i = 0; i < LEVELS_MAX_Y; i++){
         for (int j = 0; j < LEVELS_MAX_X; j++){
             StaticText32 level = to_text(levelNumber);
-            DrawFunctions::DrawString(screen, {20*j+10, 20*i+10}, level.ConstChar(), level.TextLength());
+            leto::graphics::DrawString(IScreen::ToHandle(&screen), {20*j+10, 20*i+10}, level.ConstChar(), level.TextLength(), font);
             levelNumber++;
         }
     }

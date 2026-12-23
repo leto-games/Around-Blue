@@ -1,6 +1,7 @@
 #include "MainScene.hpp"
 
-#include <DrawFunctions/DrawText.hpp>
+#include <LetoFunctions/Draw.hpp>
+#include <LetoFunctions/Font.hpp>
 #include <LetoAPI_V1/LetoAPI_V1.h>
 #include <DrawFunctions/DrawRectangle.hpp>
 #include "../TemplateGame.hpp"
@@ -51,7 +52,7 @@ bool MainScene::ProcessInput(const AppEvent& event){
 
 void MainScene::Draw(IScreen& screen)
 {
-    static const LetoFont_V1* font = leto_api_v1->Font->GetFont(7, 7, 0);
+    static const LetoFont_V1* font = leto::font::FindFont(7, LFT_V1_BASE_NORMAL);
 
     int displaySizeX = screen.Width();  // 160
     int displaySizeY = screen.Height(); // 128
@@ -62,8 +63,8 @@ void MainScene::Draw(IScreen& screen)
                              "Выход"};
 
     for (int i = 0; i < menu.size(); i++){
-        DrawFunctions::DrawString(screen, {displaySizeX/2-static_cast<int>(menu[i].TextLength()*1.75f), displaySizeY/2+15+i*15}, menu[i].ConstChar(), menu[i].TextLength(), WhiteColor, BlackColor, false, IFont::FromHandle(font));
+        leto::graphics::DrawString(IScreen::ToHandle(&screen), {displaySizeX/2-static_cast<int>(menu[i].TextLength()*1.75f), displaySizeY/2+15+i*15}, menu[i].ConstChar(), menu[i].TextLength(), font, WhiteColor, BlackColor, {1,1});
     }
 
-    DrawFunctions::DrawString(screen, {displaySizeX/2-45, displaySizeY/2+15+selectedButton*15}, ">", WhiteColor, BlackColor, false, IFont::FromHandle(font));
+    leto::graphics::DrawString(IScreen::ToHandle(&screen), {displaySizeX/2-45, displaySizeY/2+15+selectedButton*15}, ">", font, WhiteColor, BlackColor, {1,1});
 }

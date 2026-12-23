@@ -7,7 +7,7 @@
 #ifndef INC_TEMPLATE_GAME_HPP_
 #define INC_TEMPLATE_GAME_HPP_
 
-#include <GamesSupport/BaseGame.hpp>
+#include <LetoUI/GameSupport/BaseGame.hpp>
 
 class TemplateGame final : public BaseGame<32, 512>
 {
