@@ -10,7 +10,7 @@
 
 #include "Export.hpp"
 
-#include <GamesSupport/BaseGame.hpp>
+#include <LetoUI/GameSupport/BaseGame.hpp>
 #include <LetoAPI_V1/Application/LetoApplication_V1.h>
 
 

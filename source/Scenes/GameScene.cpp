@@ -1,8 +1,10 @@
 #include "GameScene.hpp"
 
-#include <DrawFunctions/DrawText.hpp>
+#include <LetoFunctions/Draw.hpp>
+#include <LetoFunctions/Font.hpp>
 #include <LetoAPI_V1/LetoAPI_V1.h>
 #include <DrawFunctions/DrawRectangle.hpp>
+#include <DrawFunctions/DrawLine.hpp>
 
 #include <array>
 #include <ranges>
@@ -249,7 +251,7 @@ void GameScene::Loop(){
 
 void GameScene::Draw(IScreen& screen)
 {
-    static const LetoFont_V1* font = leto_api_v1->Font->GetFont(7, 7, 0);
+    static const LetoFont_V1* font = leto::font::FindFont(7, LFT_V1_BASE_NORMAL);
 
     Point2_i p1 = {0, 0};
     Point2_i p2 = {0, 0};
@@ -259,9 +261,9 @@ void GameScene::Draw(IScreen& screen)
 
     if (isLevelFailed){
         DrawFunctions::DrawOutlinedRectangle(screen, {30,30}, {130,98}, BlackColor, WhiteColor);
-        DrawFunctions::DrawString(screen, { (displaySizeX-42)/2, displaySizeY/2-10 }, "Провал", RedColor, BlackColor, false, IFont::FromHandle(font));
-        DrawFunctions::DrawString(screen, { (displaySizeX-35)/2-25, displaySizeY/2+20 }, "Выйти", WhiteColor, BlackColor, false, IFont::FromHandle(font));
-        DrawFunctions::DrawString(screen, { (displaySizeX-35)/2+25+2, displaySizeY/2+20 }, "Снова", WhiteColor, BlackColor, false, IFont::FromHandle(font));
+        leto::graphics::DrawString(IScreen::ToHandle(&screen), { (displaySizeX-42)/2, displaySizeY/2-10 }, "Провал", font, RedColor, BlackColor, {1,1});
+        leto::graphics::DrawString(IScreen::ToHandle(&screen), { (displaySizeX-35)/2-25, displaySizeY/2+20 }, "Выйти", font, WhiteColor, BlackColor, {1,1});
+        leto::graphics::DrawString(IScreen::ToHandle(&screen), { (displaySizeX-35)/2+25+2, displaySizeY/2+20 }, "Снова", font, WhiteColor, BlackColor, {1,1});
 
         if (!isActionToExit){
             DrawFunctions::DrawLine(screen, {(displaySizeX-35)/2-25-2, displaySizeY/2+20}, {(displaySizeX-35)/2+10, displaySizeY/2+27}, RedColor);
@@ -275,9 +277,9 @@ void GameScene::Draw(IScreen& screen)
     }
     else if (isLevelFinished){
         DrawFunctions::DrawOutlinedRectangle(screen, {30,30}, {130,98}, BlackColor, WhiteColor);
-        DrawFunctions::DrawString(screen, { (displaySizeX-42)/2, displaySizeY/2-10}, "Победа", GreenColor, BlackColor, false, IFont::FromHandle(font));
-        DrawFunctions::DrawString(screen, { (displaySizeX-35)/2-25, displaySizeY/2+20 }, "Выйти", WhiteColor, BlackColor, false, IFont::FromHandle(font));
-        DrawFunctions::DrawString(screen, { (displaySizeX-35)/2+25+2, displaySizeY/2+20 }, "Далее", WhiteColor, BlackColor, false, IFont::FromHandle(font));
+        leto::graphics::DrawString(IScreen::ToHandle(&screen), { (displaySizeX-42)/2, displaySizeY/2-10}, "Победа", font, GreenColor, BlackColor, {1,1});
+        leto::graphics::DrawString(IScreen::ToHandle(&screen), { (displaySizeX-35)/2-25, displaySizeY/2+20 }, "Выйти", font, WhiteColor, BlackColor, {1,1});
+        leto::graphics::DrawString(IScreen::ToHandle(&screen), { (displaySizeX-35)/2+25+2, displaySizeY/2+20 }, "Далее", font, WhiteColor, BlackColor, {1,1});
 
         if (!isActionToExit){
             DrawFunctions::DrawLine(screen, {(displaySizeX-35)/2-25-2, displaySizeY/2+20}, {(displaySizeX-35)/2+10, displaySizeY/2+27}, RedColor);
@@ -340,8 +342,8 @@ void GameScene::Draw(IScreen& screen)
     StaticText32 level = "Level: ";
     level += to_text(GameScene::level_id);
 
-    static const LetoFont_V1* levelFont = leto_api_v1->Font->GetFont(7, 7, 1);
-    DrawFunctions::DrawString(screen, { 10,0 }, level.ConstChar(), level.TextLength(), WhiteColor, BlackColor, false, IFont::FromHandle(levelFont));
+    static const LetoFont_V1* levelFont = leto::font::FindFont(7, LFT_V1_MONO_NORMAL);
+    leto::graphics::DrawString(IScreen::ToHandle(&screen), { 10,0 }, level.ConstChar(), level.TextLength(), levelFont, WhiteColor, BlackColor, {1,1});
 }
 
 bool GameScene::IsValidMatrix(int y, int x) {
